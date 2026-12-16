@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "buildCommand": "node build.cjs --release",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    }
+  ]
+}

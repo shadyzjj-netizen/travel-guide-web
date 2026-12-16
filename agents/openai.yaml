@@ -1,0 +1,4 @@
+interface:
+  display_name: "旅行手册 · 从行程到网页"
+  short_description: "从目的地、天数和必去清单出发，规划行程、制作移动端攻略并协助自有部署"
+  default_prompt: "用 $travel-guide-web 为我规划目的地和每日路线，确认后制作可分享的旅行网页，并在我指定的服务器上协助部署。"

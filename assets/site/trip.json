@@ -1,0 +1,83 @@
+{
+  "example": true,
+  "city": "示例城市",
+  "display": "City",
+  "covers": [],
+  "days": [
+    {
+      "title": "从画廊到小巷",
+      "subtitle": "美术馆 · 庭院午餐",
+      "stops": [
+        {
+          "id": "base",
+          "name": "示例集合点",
+          "type": "集合点",
+          "address": "示意地址 · 非真实地点",
+          "lon": 10,
+          "lat": 40,
+          "time": "09:00"
+        },
+        {
+          "id": "gallery",
+          "type": "景点",
+          "name": "示例美术馆",
+          "address": "示意地址 A",
+          "lon": 10.01,
+          "lat": 40.01,
+          "time": "09:30–11:30",
+          "mode": "步行",
+          "duration": "25 分钟",
+          "distance": 1800,
+          "status": "需预订",
+          "intro": "留给常设展一个上午。",
+          "story": "这里是模板的演示条目。",
+          "meet": "东门",
+          "rule": "展期待核实",
+          "pin": [
+            "l",
+            0,
+            0
+          ],
+          "ink": [
+            -15,
+            -7
+          ]
+        },
+        {
+          "id": "cafe",
+          "name": "示例餐厅",
+          "type": "餐厅",
+          "role": "午餐",
+          "time": "12:00–13:00",
+          "lon": 10.016,
+          "lat": 40.009,
+          "address": "示意地址 B",
+          "status": "建议预订",
+          "story": "示例庭院餐厅",
+          "dish": "当日例汤",
+          "mode": "步行",
+          "distance": 550,
+          "duration": "10 分钟",
+          "pin": [
+            "b",
+            0,
+            0
+          ]
+        },
+        {
+          "id": "return",
+          "name": "示例集合点",
+          "type": "集合点",
+          "address": "示意地址 · 非真实地点",
+          "lon": 10,
+          "lat": 40,
+          "time": "13:30",
+          "mode": "地铁",
+          "distance": 2200,
+          "duration": "30 分钟",
+          "transit": "在此写起终站、线路方向、换乘站、出口和步行。"
+        }
+      ]
+    }
+  ]
+}
