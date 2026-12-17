@@ -71,7 +71,7 @@ function list(){
 }
 
 const unescapeText=t=>{const el=document.createElement('textarea');el.innerHTML=t;return el.value};
-const gps=k=>k.nav||'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(unescapeText(k.address));
+const gps=k=>k.nav;
 const measure=k=>k.distance==null?'待核实':k.distance>=1000?+(k.distance/1000).toFixed(2)+'km':k.distance+'m';
 const travelInfo=k=>[k.mode,k.distance===0?'同址':k.distance==null?'距离待核实':'约 '+measure(k),k.duration].filter(Boolean).join(' · ');
 function detail(k){
@@ -89,9 +89,8 @@ function detail(k){
 }
 const pinKey=k=>k.utility?k.lon+','+k.lat:k.id;
 const marker=k=>`<b class="mark ${types[k.type]}" aria-hidden="true">${k.number||icon(types[k.type])}</b>`;
-function transport(from,k){
- const href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(unescapeText(from.address))+'&destination='+encodeURIComponent(unescapeText(k.address));
- return `<div class="leg">${ext(href,travelInfo(k),'leglink')}</div>`;
+function transport(k){
+ return `<div class="leg">${ext(k.routeUrl,travelInfo(k),'leglink')}</div>`;
 }
 function item(k,i,active,items){
  const t=types[k.type],open=active===k.id;
@@ -108,7 +107,7 @@ function item(k,i,active,items){
   ?`<button class="summary" ${toggle}>${summary}</button>${brief}`
   :`<a class="stop-detail" href="#p/${k.id}"><div class="summary">${summary}</div>${brief}</a>
     <button class="stop-toggle" ${toggle} aria-label="${open?'收起':'展开'}${k.name}的行程摘要">${icon('down')}</button>`;
- return `${i?transport(items[i-1],k):''}<section id="s-${k.id}" class="stop ${t} ${k.utility?'utility':''} ${open?'chosen':''}">
+ return `${i?transport(k):''}<section id="s-${k.id}" class="stop ${t} ${k.utility?'utility':''} ${open?'chosen':''}">
  ${body}
  ${open?`<div class="expand">
  <div class="quick"><button data-focus="${k.id}">${icon('map')} 在图上看</button>${ext(gps(k),'导航到这里')}

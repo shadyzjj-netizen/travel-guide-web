@@ -7,6 +7,23 @@ const needed=(v,name)=>check(typeof v==='string'&&v.trim(),name);
 const ids=new Set(), files=new Set();
 const ready=process.argv.includes('--release');
 const checkURL=u=>{if(u)check(/^https:\/\//.test(u)&&!new URL(u).username&&!new URL(u).password,'Invalid public URL')};
+const country=k=>k.country??trip.country;
+function directions(to,from){
+ if(country(to)==='CN'){
+  // AMap routing takes GCJ-02. Keep lon/lat in WGS84 for the itinerary map.
+  const point=k=>[...k.amap,k.name.replaceAll(',','，')].join(',');
+  const query=new URLSearchParams({to:point(to),src:'travel-guide-web',callnative:'1'});
+  if(from&&country(from)==='CN'){
+   query.set('from',point(from));
+   const mode=to.mode||'';
+   query.set('mode',/地铁|公交|巴士|轨道/.test(mode)?'bus':/骑行|单车/.test(mode)?'ride':/步行|徒步/.test(mode)?'walk':'car');
+  }
+  return 'https://uri.amap.com/navigation?'+query;
+ }
+ const query=new URLSearchParams({api:'1',destination:to.address});
+ if(from)query.set('origin',from.address);
+ return 'https://www.google.com/maps/dir/?'+query;
+}
 function asset(name){
  if(!name)return;
  check(/^[A-Za-z0-9_-]+\.(webp|jpe?g|png)$/i.test(name),'Use local image filenames only: '+name);
@@ -23,7 +40,7 @@ for(const [i,d] of trip.days.entries()){
  if(ready)needed(d.photo,'Day '+(i+1)+' photo');
  const main=d.stops.filter(k=>!k.optional);
  check(main.length>=2,'At least two main locations per day');
- let end='';
+ let end='',previous;
  for(const k of d.stops){
   check(typeof k.id==='string'&&/^[a-z][a-z0-9-]*$/.test(k.id)&&!ids.has(k.id),'Unique id: '+k.id);ids.add(k.id);
   if(k.pin)check(['l','r','t','b'].includes(k.pin[0])&&k.pin.slice(1).every(Number.isFinite),k.id+' pin');
@@ -31,6 +48,13 @@ for(const [i,d] of trip.days.entries()){
   needed(k.name,'place name');needed(k.address,k.name+' address');
   check(['酒店','集合点','景点','演出','餐厅','交通'].includes(k.type),k.name+' type');
   check(Number.isFinite(k.lon)&&Math.abs(k.lon)<=180&&Number.isFinite(k.lat)&&Math.abs(k.lat)<85,k.id+' coordinates');
+  const region=country(k);
+  check((trip.example&&!region)||(typeof region==='string'&&/^[A-Z]{2}$/.test(region)),k.id+' 请填写目的地 country（中国 CN）');
+  if(region==='CN'){
+   check(Array.isArray(k.amap)&&k.amap.length===2&&k.amap.every(Number.isFinite)&&Math.abs(k.amap[0])<=180&&Math.abs(k.amap[1])<=90,k.id+' 请核对高德 GCJ-02 坐标 amap: [经度, 纬度]');
+   k.nav=directions(k);
+  }else k.nav=k.nav||directions(k);
+  delete k.routeUrl;
   checkURL(k.url);checkURL(k.nav);asset(k.photo);
   if(!['酒店','集合点','交通'].includes(k.type)){
    check(['需预订','建议预订','无需预订','待确认'].includes(k.status),k.id+' booking status');
@@ -41,11 +65,13 @@ for(const [i,d] of trip.days.entries()){
   const t=k.time?.split('–');
   check(t&&t.length<=2&&t.every(v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v))&&t[0]>=end&&t.at(-1)>=t[0],k.id+' time or overlap');
   if(end){
+   k.routeUrl=directions(k,previous);
    needed(k.mode,k.id+' incoming mode');
    check(k.distance==null||Number.isFinite(k.distance)&&k.distance>=0,k.id+' metres');
    if(ready)check(k.distance!=null&&k.duration,k.id+' add incoming metres and duration');
   }
   end=t.at(-1);
+  previous=k;
  }
 }
 const {lenses}=require('./geo.cjs');

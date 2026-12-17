@@ -2,6 +2,8 @@
 
 告诉 Codex 想去哪里、去几天、住在哪儿（可选），以及一定想去的地方。先一起敲定每日路线，再把行程做成手机上能点、能缩放地图、能分享的旅行网页。
 
+国内目的地的地点导航和站间路线使用高德地图，国外使用 Google 地图。跨境行程按每一段的目的地切换。
+
 **[下载 Skill 安装包 ZIP](https://github.com/shadyzjj-netizen/travel-guide-web/releases/latest/download/travel-guide-web.zip)** · [查看技能说明](../SKILL.md)
 
 ## 怎么用

@@ -1,5 +1,6 @@
 {
   "example": true,
+  "country": "",
   "city": "示例城市",
   "display": "City",
   "covers": [],
